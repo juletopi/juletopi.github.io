@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juletopi</title>
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-bs-theme', 'light');
+    </script>
     <meta name="description" content="Portfólio de Julio Cezar (Juletopi), desenvolvedor full-stack.">
     <link rel="icon" href="/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -15,8 +19,110 @@
     }
     </script>
     <meta http-equiv="refresh" content="0; url=/JCPC_Portfolio/">
+    <style>
+        :root {
+            --bg-color: #191625;
+            --text-color: #dbc0ff;
+            --accent: #5ca8f5;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        [data-bs-theme="light"] {
+            --bg-color: #e6e2d3;
+            --text-color: #2c2c2c;
+            --accent: #ff6b6b;
+            --shadow: rgba(0, 0, 0, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font: 1.25rem/1.2 'VT323', monospace;
+            text-align: center;
+        }
+
+        main {
+            width: min(320px, 100%);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 4px 0 20px;
+        }
+
+        .bar {
+            height: 24px;
+            margin-bottom: 24px;
+            padding: 3px;
+            border: 3px solid;
+            box-shadow: 3px 3px 0 var(--shadow);
+            overflow: hidden;
+        }
+
+        .bar::before {
+            content: '';
+            display: block;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 16px);
+            animation: load 1.6s steps(8, jump-none) infinite;
+        }
+
+        a {
+            display: block;
+            padding: 4px 10px;
+            border: 3px solid #fff;
+            background: var(--accent);
+            box-shadow: 3px 3px 0 var(--shadow);
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        a:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--shadow);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--text-color);
+            outline-offset: 3px;
+        }
+
+        @keyframes load {
+            from { clip-path: inset(0 100% 0 0); }
+            to { clip-path: inset(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bar::before {
+                animation: none;
+            }
+        }
+    </style>
 </head>
 <body>
-    <a href="/JCPC_Portfolio/">Ir para o portfólio</a>
+    <main>
+        <h1>Juletopi</h1>
+        <p>Carregando o portfólio...</p>
+        <div class="bar" aria-hidden="true"></div>
+        <a href="/JCPC_Portfolio/">Ir para o portfólio</a>
+    </main>
 </body>
 </html>
